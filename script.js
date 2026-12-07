@@ -1,24 +1,27 @@
-// 0) Animación de inicio: el arco se acerca y revela el fresco a pantalla completa
-const inicio = document.querySelector('.s-inicio');
-const sinAnimaciones = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Tiempos de cada paso en milisegundos (cámbialos para hacerla más rápida o más lenta)
-const pasos = [
-  ['paso-1', 100],   // aparece el arco con las nubes
-  ['paso-2', 450],   // la cámara se acerca al arco mientras aparece la luz
-  ['paso-3', 1550],  // el destello cubre el final del acercamiento
-  ['paso-4', 2200],  // el destello se apaga y aparece el contenido
-];
-function empezarIntro() {
-  if (sinAnimaciones) {
-    pasos.forEach(([clase]) => inicio.classList.add(clase));
-    return;
-  }
-  pasos.forEach(([clase, ms]) => setTimeout(() => inicio.classList.add(clase), ms));
+const prefiereMovimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Menú desplegable para móvil
+const menuMovil = document.querySelector('.menu');
+const botonMenuMovil = menuMovil?.querySelector('.menu-hamburguesa');
+if (menuMovil && botonMenuMovil) {
+  const cerrarMenuMovil = () => {
+    menuMovil.classList.remove('abierto');
+    botonMenuMovil.setAttribute('aria-expanded', 'false');
+    botonMenuMovil.setAttribute('aria-label', 'Open menu');
+  };
+  botonMenuMovil.addEventListener('click', () => {
+    const abierto = botonMenuMovil.getAttribute('aria-expanded') === 'true';
+    menuMovil.classList.toggle('abierto', !abierto);
+    botonMenuMovil.setAttribute('aria-expanded', String(!abierto));
+    botonMenuMovil.setAttribute('aria-label', abierto ? 'Open menu' : 'Close menu');
+  });
+  menuMovil.querySelectorAll('nav a').forEach((enlace) => {
+    enlace.addEventListener('click', cerrarMenuMovil);
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape') cerrarMenuMovil();
+  });
 }
-// Espera a que las imágenes del inicio estén cargadas para que la animación no salga a trozos
-Promise.all([...inicio.querySelectorAll('img')].map((img) =>
-  img.complete ? Promise.resolve() : new Promise((ok) => { img.onload = img.onerror = ok; })
-)).then(empezarIntro);
 
 // 1) Textos que aparecen al hacer scroll
 const observador = new IntersectionObserver((entradas) => {
@@ -31,7 +34,7 @@ document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
 // 2) Animación de contacto al entrar en pantalla
 const contacto = document.querySelector('.contacto');
 if (contacto) {
-  if ('IntersectionObserver' in window && !sinAnimaciones) {
+  if ('IntersectionObserver' in window && !prefiereMovimientoReducido) {
     contacto.classList.add('motion-ready');
     const observadorContacto = new IntersectionObserver((entradas, observer) => {
       if (entradas.some((entrada) => entrada.isIntersecting)) {
@@ -93,33 +96,3 @@ if (ventana) {
   ventana.addEventListener('click', (e) => { if (e.target === ventana) ventana.close(); });
 }
 
-// 5) Servicios: cuando una tarjeta queda tapada por la siguiente, se achica y oscurece un poco
-const servicios = [...document.querySelectorAll('.servicio')];
-function apilarServicios() {
-  servicios.forEach((tarjeta, i) => {
-    const siguiente = servicios[i + 1];
-    if (!siguiente) return;
-    const arriba = tarjeta.getBoundingClientRect().top;
-    const sig = siguiente.getBoundingClientRect().top;
-    // p = 0 cuando la siguiente está lejos, 1 cuando ya la tapó
-    const p = Math.min(Math.max(1 - (sig - arriba) / window.innerHeight, 0), 1);
-    tarjeta.style.transform = `scale(${1 - p * 0.06})`;
-    tarjeta.style.filter = `brightness(${1 - p * 0.35})`;
-  });
-}
-window.addEventListener('scroll', apilarServicios, { passive: true });
-apilarServicios();
-
-// Si una tarjeta es más alta que la pantalla, se queda pegada más arriba
-// para que se vea entera (con su descripción) antes de que la tape la siguiente
-function ajustarTarjetas() {
-  servicios.forEach((tarjeta) => {
-    tarjeta.style.top = '';                                   // vuelve al valor del CSS
-    const arribaNormal = parseFloat(getComputedStyle(tarjeta).top);
-    const sobra = window.innerHeight - tarjeta.offsetHeight - 16;
-    tarjeta.style.top = `${Math.min(arribaNormal, sobra)}px`;
-  });
-}
-window.addEventListener('resize', ajustarTarjetas);
-window.addEventListener('load', ajustarTarjetas);
-ajustarTarjetas();

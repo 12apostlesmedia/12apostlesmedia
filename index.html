@@ -6,42 +6,36 @@
   <title>12 Apostles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/eyc0gwo.css">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<!-- ============ 0. INICIO: la puerta se abre al cargar la página ============ -->
+<!-- ============ 0. INICIO: portada ============ -->
 <section class="s-inicio" id="inicio">
-  <!-- Imagen que queda de fondo cuando se cruza la puerta -->
   <div class="inicio-fondo"><img src="img2/inicio.jpg" alt=""></div>
-
-  <!-- Las nubes y el arco, en capas separadas, se acercan hasta revelar el fondo -->
-  <div class="escenario" aria-hidden="true">
-    <img class="nubes" src="img2/clouds.png" alt="">
-    <img class="arco" src="img2/marco-inicio.png" alt="">
-    <div class="bruma-arco"></div>
-  </div>
-
-  <!-- Lo que aparece cuando termina la animación -->
   <div class="inicio-contenido">
     <header class="menu">
       <a href="#" class="logo"><img src="img2/logo2-claro.png" alt="12 Apostles"></a>
-      <nav>
+      <nav id="menu-principal">
         <a href="#sobre">about</a>
         <a href="#servicios">services</a>
-        <a href="#clientes">clients</a>
+        <a href="#redes">clients</a>
         <a href="#equipo">team</a>
+        <a href="#contacto" class="menu-contacto-movil">contact</a>
       </nav>
+      <button class="menu-hamburguesa" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-principal">
+        <span></span><span></span>
+      </button>
       <a href="#contacto" class="menu-contacto">contact</a>
     </header>
 
-    <h2 class="titular-glow">We help you become<br>what you<br>wanna be</h2>
-    <p class="bajada">We build your brand. We make it grow.<br>Everything your brand needs. Done by the best.</p>
-    <a href="#contacto" class="boton-circulo">Let’s talk</a>
-
-    <p class="esquina esq-izq">Branding, web,<br>content & strategy</p>
-    <p class="esquina esq-der">for brands<br>destined for<br>bigger things</p>
+    <h2 class="titular-glow">
+      <span class="titular-escritorio"><span>We help you</span><span>build what you</span><span>want to become</span></span>
+      <span class="titular-movil"><span>We help</span><span>you</span><span>build</span><span>what</span><span>you</span><span>want to</span><span>become</span></span>
+    </h2>
+    <a href="#contacto" class="boton-circulo">I WANT TO LEVEL UP MY BRAND!</a>
   </div>
 </section>
 
@@ -55,101 +49,15 @@
   <p class="mini tenue lema-izq">We build your brand.<br>We make it grow.</p>
 </section>
 
-<!-- ============ 4a. SERVICIOS: tarjetas que se apilan al hacer scroll ============ -->
-<!-- Cada <article class="servicio"> es una tarjeta: número, título, etiquetas, descripción y una imagen a la derecha -->
+<!-- ============ 3. SERVICIOS ============ -->
 <section class="s-servicios" id="servicios">
-  <div class="servicios-cabecera">
-    <p class="etiqueta">[ WHAT WE DO ]</p>
-    <h2 class="servicios-titulo revelar"><span>Everything</span><span class="sangria-titulo">your brand needs</span></h2>
-    <p class="servicios-intro">Branding, social media, web, paid media, photography &amp; filmmaking. One team. One standard. Results we answer for.</p>
-  </div>
-
-  <div class="servicios-lista">
-
-    <article class="servicio">
-      <div class="servicio-texto">
-        <span class="servicio-numero">01</span>
-        <h3>Branding</h3>
-        <ul class="servicio-etiquetas"><li>Brand strategy</li><li>Visual identity</li><li>Tone of voice</li></ul>
-        <p>Who your brand is, and how it looks, sounds and feels. We shape the strategy, positioning and visual system that make your brand unmistakable.</p>
-        <a href="#contacto" class="servicio-boton">Let’s talk <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="servicio-visual visual-branding" aria-hidden="true">
-        <img src="img2/logo2-claro.png" alt="">
-        <div class="paleta"><span></span><span></span><span></span><span></span><span></span></div>
-      </div>
-    </article>
-
-    <article class="servicio">
-      <div class="servicio-texto">
-        <span class="servicio-numero">02</span>
-        <h3>Social Media</h3>
-        <ul class="servicio-etiquetas"><li>Content strategy</li><li>Design &amp; copy</li><li>Community management</li></ul>
-        <p>The content your audience sees every day. We build the systems, stories and creative that keep your brand visible, relevant and consistent.</p>
-        <a href="#redes" class="servicio-boton">See our work <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="servicio-visual visual-social" aria-hidden="true">
-        <img src="img/celulares/olivo/perspective.webp" alt="">
-        <img src="img/celulares/candioti/perspective.webp" alt="">
-      </div>
-    </article>
-
-    <article class="servicio">
-      <div class="servicio-texto">
-        <span class="servicio-numero">03</span>
-        <h3>Web Design</h3>
-        <ul class="servicio-etiquetas"><li>Web design</li><li>Development</li><li>Landing pages</li></ul>
-        <p>A website as good as your brand. We create digital experiences that communicate clearly, convert with intent and feel premium from the first click.</p>
-        <a href="#contacto" class="servicio-boton">Let’s talk <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="servicio-visual visual-web" aria-hidden="true">
-        <div class="navegador">
-          <div class="navegador-barra"><i></i><i></i><i></i></div>
-          <div class="navegador-pantalla">
-            <img src="img2/inicio.jpg" alt="">
-            <img class="navegador-logo" src="img2/logo2-claro.png" alt="">
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="servicio">
-      <div class="servicio-texto">
-        <span class="servicio-numero">04</span>
-        <h3>Paid Media</h3>
-        <ul class="servicio-etiquetas"><li>Meta &amp; Google Ads</li><li>Campaign strategy</li><li>Reporting &amp; optimization</li></ul>
-        <p>We plan, launch and optimize ad campaigns that put your brand in front of the right people. Clear goals, a budget that works hard and monthly reports so you always know what you’re getting back.</p>
-        <a href="#contacto" class="servicio-boton">Let’s talk <span aria-hidden="true">→</span></a>
-      </div>
-      <!-- Panel de campaña: barras que suben (decorativo, sin datos reales) -->
-      <div class="servicio-visual visual-ads" aria-hidden="true">
-        <div class="campana">
-          <div class="campana-cabecera"><span>Campaign</span><span class="campana-activa">● Live</span></div>
-          <div class="campana-barras"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="campana-pie"><span>Reach</span><span>Clicks</span><span>Sales</span></div>
-        </div>
-        <span class="campana-flecha">↗</span>
-      </div>
-    </article>
-
-    <article class="servicio">
-      <div class="servicio-texto">
-        <span class="servicio-numero">05</span>
-        <h3>Photography &amp; Filmmaking</h3>
-        <ul class="servicio-etiquetas"><li>Product photography</li><li>Brand films</li><li>Reels &amp; short video</li></ul>
-        <p>Photos and films made for your channels. We turn product, people and story into visuals that feel cinematic and built for growth.</p>
-        <a href="#contacto" class="servicio-boton">Let’s talk <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="servicio-visual visual-foto" aria-hidden="true">
-        <div class="visor">
-          <img src="img2/inicio.jpg" alt="">
-          <span class="visor-rec">● REC</span>
-          <span class="visor-play">▶</span>
-        </div>
-      </div>
-    </article>
-
-  </div>
+  <ol class="servicios-lista">
+    <li class="servicio"><span class="servicio-numero" aria-hidden="true">1</span><h3>Branding</h3></li>
+    <li class="servicio"><span class="servicio-numero" aria-hidden="true">2</span><h3>Social Media</h3></li>
+    <li class="servicio"><span class="servicio-numero" aria-hidden="true">3</span><h3>Web Design</h3></li>
+    <li class="servicio"><span class="servicio-numero" aria-hidden="true">4</span><h3>Paid Media</h3></li>
+    <li class="servicio"><span class="servicio-numero" aria-hidden="true">5</span><h3>Photography &amp; Filmmaking</h3></li>
+  </ol>
 </section>
 
 <!-- ============ 4b. CELULARES: carrusel de redes sociales ============ -->
@@ -158,7 +66,6 @@
 <section class="s-celulares" id="redes">
   <div class="celulares-cabecera">
     <p class="etiqueta">[ Social media ]</p>
-    <h2 class="revelar">The content your<br>audience sees<br>every day</h2>
     <p class="mini tenue-crema">Tap a device to explore<br>the work behind each brand</p>
   </div>
 
@@ -241,7 +148,6 @@
     <button type="button" class="carrusel-flecha carrusel-siguiente" aria-label="Ver más celulares" aria-controls="carrusel">›</button>
   </div>
 
-  <p class="celulares-pie">Brand direction and social content: we shape identities and strategies that make every touchpoint feel intentional, premium and memorable.</p>
 </section>
 
 <!-- Ventana con los posts de la marca elegida (la llena script.js) -->
@@ -267,11 +173,6 @@
     </span>
   </h2>
 
-  <div class="logos-cabecera">
-    <p class="etiqueta">[ Identities we built ]</p>
-    <p class="logos-intro">Logos and visual identities designed for brands destined for bigger things.</p>
-  </div>
-
   <ul class="logos-grilla">
     <li><div class="logo-ficha"><img src="img/logos/candioti.webp" alt="Logo de Candioti Resto Café" loading="lazy"></div><p>Candioti Resto Café</p></li>
     <li><div class="logo-ficha"><img src="img/logos/golden-cow.webp" alt="Logo de Golden Cow" loading="lazy"></div><p>Golden Cow</p></li>
@@ -285,43 +186,48 @@
   </ul>
 </section>
 
-<!-- ============ 6. CIFRAS ============ -->
-<section class="s-cifras textura" id="equipo">
-  <div class="cifras-cabecera">
-    <h2>We build your brand.<br>We make it grow.</h2>
-    <p class="etiqueta blanca">[ About us ]</p>
+<!-- ============ 6. ABOUT US ============ -->
+<section class="s-cifras" id="equipo" aria-labelledby="cifras-titulo">
+  <div class="cifras-superior">
+    <h2 id="cifras-titulo">[ About us ]</h2>
+    <a href="#contacto">Move ahead with us</a>
   </div>
 
-  <div class="cifras-grid">
-    <div class="col">
-      <div class="dato revelar"><strong>+5 years</strong><span><em>of experience</em> in the<br>marketing industry</span></div>
-      <div class="dato revelar"><strong>30+</strong><span><em>long-term</em> international<br>clients and partners</span></div>
-      <p class="mini roja">Our growth<br>in numbers</p>
+  <div class="cifras-contenido">
+    <div class="cifras-col cifras-izq">
+      <div class="dato dato-experiencia">
+        <strong>+5 years</strong>
+        <p>of <em>experience</em> in the<br>marketing industry</p>
+      </div>
+      <div class="dato dato-clientes">
+        <strong>+30</strong>
+        <p>long-term <em>international</em><br><em>clients</em> and partners</p>
+      </div>
     </div>
 
-    <!-- FOTO tipo diapositiva en blanco y negro -->
-    <div class="foto-pelicula"><img src="https://picsum.photos/seed/grupo/600/750?grayscale" alt=""></div>
-
-    <div class="col col-der">
-      <p class="mini roja">Results that<br>speak for<br>themselves</p>
-      <div class="dato revelar"><strong>Global</strong><span>brand strategy built<br>for multiple markets</span></div>
-      <div class="dato revelar"><strong>360°</strong><span>creative and strategic<br>support, end to end</span></div>
+    <div class="cifras-imagen">
+      <img src="img2/ovario-rojo.png" alt="Ornamento rojo bordado con perlas">
     </div>
+
+    <div class="cifras-col cifras-der">
+      <div class="dato dato-360">
+        <strong>360°</strong>
+        <p>creative and strategic<br>support, <em>end to end</em></p>
+      </div>
+      <div class="dato dato-global">
+        <strong>Global</strong>
+        <p>brand strategy built<br>for <em>multiple markets</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cifras-pie">
+    <p><strong>We build your brand. We make it grow.</strong><span>Everything your brand needs. All in one team.</span></p>
+    <a class="cifras-flecha" href="#contacto" aria-label="Move ahead with us"><img src="img2/icono-flecha.png" alt=""></a>
   </div>
 </section>
 
-<!-- ============ 7. MANIFIESTO ============ -->
-<section class="s-manifiesto textura">
-  <p class="mini roja esq-sup">Strategy + creativity =<br>real growth</p>
-  <h2 class="manifiesto-texto revelar">
-    We build brands with the clarity to move first, the discipline to keep growing,
-    and the ambition to become <span class="subrayado">what they’re meant to be</span>
-  </h2>
-  <span class="flechas">⟶<br>⟶</span>
-  <p class="mini roja esq-der2">Ahead of<br>the curve</p>
-  <div class="triangulo"></div>
-</section>
-
+<!-- ============ 7. CONTACTO ============ -->
 <section class="contacto" id="contacto" aria-label="Contact 12 Apostles">
   <article class="contacto-mensaje" aria-label="Contact message">
     <div class="contacto-mensaje-cabecera">
@@ -345,10 +251,7 @@
   <nav class="contacto-opciones" aria-label="Contact options">
     <a class="contacto-opcion" href="https://wa.me/542342530712" target="_blank" rel="noopener noreferrer">
       <span>WhatsApp</span>
-      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-        <path d="M8 32.5 10 26a14 14 0 1 1 5.4 5l-7.4 1.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" />
-        <path d="M15.5 13.5c.5-.8 1.1-.7 1.6-.7l1.2 3.1-1.3 1.6c1 2.1 2.7 3.7 4.9 4.6l1.5-1.4 3.1 1.5c.1 1.8-1 3.2-2.7 3.4-4.8.6-11.8-6.1-11.4-10.7.1-.6.7-1.2 1.3-1.4Z" fill="currentColor" />
-      </svg>
+      <img src="img2/icono-whatsapp.png" alt="">
     </a>
     <a class="contacto-opcion" href="https://www.instagram.com/futuraproject_ar?exln=MWNpbzlhcmdwc2w0cg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">
       <span>Instagram</span>
@@ -373,6 +276,6 @@
   <a href="mailto:12apostlesmedia@gmail.com">12apostlesmedia@gmail.com</a>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
