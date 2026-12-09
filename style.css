@@ -64,30 +64,32 @@ h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; l
   position: relative; height: 100vh; min-height: 560px; overflow: hidden; text-align: center;
   background: radial-gradient(ellipse at 50% 55%, #100c0c 0%, #070606 55%, #000 100%);
 }
+.s-inicio::before {
+  content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 260px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.72), rgba(0,0,0,.48) 45%, transparent);
+}
 .inicio-fondo { position: absolute; z-index: 0; inset: 0; }
 .inicio-fondo img { width: 100%; height: 100%; object-fit: cover; }
-/* capa oscura para que se lea el texto encima del fresco */
-.inicio-fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(10,5,5,.2) 50%, rgba(0,0,0,.58)); }
 
 .inicio-contenido { position: absolute; z-index: 3; inset: 0; }
-.logo img { height: 22px; width: auto; }
+.logo img { width: 190px; height: 36px; object-fit: cover; object-position: center; }
 
 /* ===== Contenido del inicio ===== */
-.menu { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 20px 3vw; font-size: 12px; }
+.menu { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 20px 3vw; font-size: 15px; }
 .logo { color: var(--rojo); font-weight: 800; }
 .menu nav { display: flex; gap: 4vw; }
-.menu nav a { color: #ebdfc1; }
+.menu nav a { color: #ebdfc1; font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 .menu-hamburguesa, .menu-contacto-movil { display: none; }
-.menu-contacto { color: var(--rojo); border-bottom: 1px solid var(--rojo); }
 .titular-glow {
   position: absolute; z-index: 1; top: 50%; left: 50%; width: 100%; margin: 0; padding: 0 12px;
-  font-size: clamp(48px, 7.8vw, 118px); text-align: center; transform: translate(-50%, -50%);
-  color: #ebe0c2; text-shadow: 0 4px 16px rgba(0,0,0,.85), 0 0 28px rgba(0,0,0,.55);
+  font-size: clamp(48px, 7.8vw, 118px); text-align: center; text-transform: none; transform: translate(-50%, -50%);
+  color: #e8110c; text-shadow: 0 4px 16px rgba(0,0,0,.85), 0 0 28px rgba(0,0,0,.55);
 }
 .titular-glow span { display: block; white-space: nowrap; }
 .titular-glow .titular-movil { display: none; }
 .boton-circulo {
-  position: absolute; z-index: 3; top: 70%; left: 50%; display: flex; width: clamp(280px, 23vw, 340px);
+  position: absolute; z-index: 3; top: calc(50% + clamp(66px, 10.8vw, 163px) + 32px);
+  left: 50%; display: flex; width: clamp(280px, 23vw, 340px);
   min-height: 64px; align-items: center; justify-content: center; padding: 14px 20px; white-space: nowrap;
   border-radius: 999px; background: #ebe0c2; color: #200b0f; font-size: clamp(14px, 1.2vw, 18px);
   font-weight: 700; text-align: center; text-transform: uppercase; line-height: 1.2; transform: translateX(-50%);
@@ -95,6 +97,12 @@ h1, h2 { font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; l
 }
 .boton-circulo:hover { background: var(--rojo); color: #200b0f; transform: translateX(-50%) scale(1.04); }
 .boton-circulo:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.menu-cta {
+  position: static; width: auto; min-height: 0; padding: 10px 14px;
+  background: #ebe0c2; color: #200b0f; font-size: 11px; transform: none;
+}
+.menu-cta:hover { transform: scale(1.04); }
+.menu-cta:focus-visible { transform: none; }
 /* ===== 4. Banner rojo ===== */
 .s-banner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 130vh; background: linear-gradient(90deg, var(--rojo) 40%, #8a0000 75%, #200000); overflow: hidden; }
 .banner-texto { padding: 6vh 3vw; font-size: 7vw; color: var(--rojo-oscuro); position: relative; z-index: 2; }
@@ -422,7 +430,7 @@ footer { display: flex; justify-content: space-between; padding: 24px 3vw; font-
   .sangria { padding-left: 0; }
   .lema-izq { position: static; margin-top: 24px; }
   .menu nav { display: none; }
-  .menu-contacto { display: none; }
+  .menu-cta { display: none; }
   .menu-hamburguesa {
     display: flex; width: 36px; height: 36px; flex-direction: column; justify-content: center;
     gap: 7px; padding: 3px; border: 0; background: transparent; cursor: pointer;
