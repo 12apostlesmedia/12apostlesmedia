@@ -1,5 +1,29 @@
 const prefiereMovimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Transición de entrada: acercamiento suave con el marco de inicio
+const puertaInicio = document.querySelector('.puerta-inicio');
+if (puertaInicio) {
+  if (prefiereMovimientoReducido) {
+    puertaInicio.remove();
+    document.querySelector('.s-inicio')?.classList.remove('puerta-pendiente');
+    document.querySelector('.s-inicio')?.classList.add('puerta-visible');
+  } else {
+    document.body.classList.add('puerta-activa');
+    requestAnimationFrame(() => puertaInicio.classList.add('visible'));
+    window.setTimeout(() => puertaInicio.classList.add('acercando'), 650);
+    window.setTimeout(() => {
+      const inicio = document.querySelector('.s-inicio');
+      inicio?.classList.remove('puerta-pendiente');
+      inicio?.classList.add('puerta-visible');
+      puertaInicio.classList.add('saliendo');
+    }, 1450);
+    window.setTimeout(() => {
+      puertaInicio.remove();
+      document.body.classList.remove('puerta-activa');
+    }, 1870);
+  }
+}
+
 // Menú desplegable para móvil
 const menuMovil = document.querySelector('.menu');
 const botonMenuMovil = menuMovil?.querySelector('.menu-hamburguesa');
