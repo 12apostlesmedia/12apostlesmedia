@@ -25,9 +25,20 @@ body.puerta-activa { overflow: hidden; }
   position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center;
   background: #000; overflow: hidden;
 }
+.puerta-nubes {
+  position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none;
+  object-fit: cover; opacity: 0; filter: brightness(.52) contrast(1.08);
+  transform: scale(1.08); transform-origin: 50% 50%;
+  transition: opacity 500ms ease, transform 2s ease-out;
+}
+.puerta-inicio.visible .puerta-nubes { opacity: .72; transform: scale(1); }
+.puerta-inicio.acercando .puerta-nubes {
+  opacity: .85; transform: scale(1.22) translateY(1%);
+  transition-duration: 850ms;
+}
 .puerta-marco {
   width: min(62vh, 520px); height: 88vh; object-fit: contain;
-  opacity: 0; transform: scale(.82); transform-origin: 50% 46%;
+  position: relative; z-index: 1; opacity: 0; transform: scale(.82); transform-origin: 50% 46%;
   transition: opacity 300ms ease, transform 850ms cubic-bezier(.65,.02,.14,1);
 }
 .puerta-inicio.visible .puerta-marco { opacity: 1; transform: scale(.92); }
@@ -38,6 +49,7 @@ body.puerta-activa { overflow: hidden; }
 
 @media (max-width: 600px) {
   .puerta-marco { width: 78vw; height: 82vh; }
+  .puerta-nubes { width: 155%; height: 112%; left: -27%; top: -6%; }
 }
 
 .mini { font-size: 11px; font-weight: 500; text-transform: uppercase; line-height: 1.1; }
